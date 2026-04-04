@@ -2,6 +2,7 @@ import { io } from 'socket.io-client';
 
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL ;
 
+
 export function createSocket() {
   return io(SOCKET_URL || window.location.origin, {
     path: '/socket.io',
@@ -9,3 +10,4 @@ export function createSocket() {
     withCredentials: true,
   });
 }
+console.log('SOCKET_URL:', import.meta.env.VITE_SOCKET_URL);
