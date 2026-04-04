@@ -13,17 +13,19 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:3000',
-    methods: ['GET', 'POST'],
-  },
+    origin: process.env.CLIENT_URL ,
+    methods: ['GET', 'POST']
+    
+   
+  }
 });
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:3000' }));
+app.use(cors({ origin: process.env.CLIENT_URL,credentials: true }));
 app.use(express.json());
 app.use('/api/rooms', roomRoutes);
 
 mongoose
-  .connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/draw.io')
+  .connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/drawio', )
   .then(() => console.log('MongoDB connected'))
   .catch((err) => console.error('MongoDB connection error:', err));
 
